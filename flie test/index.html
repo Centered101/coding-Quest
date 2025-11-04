@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>CodingQuest RPG - Full Edition</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="asset/bg/icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="asset/bg/icon.png">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Exit Button -->
+    <button class="exit-btn" onclick="exitGame()">🚪 Exit</button>
+
+    <!-- Language Selection Screen -->
+    <div id="languageScreen" class="screen">
+        <div class="title-card">
+            <h1 class="game-title">
+                <img src="asset/bg/icon.png" class="title-icon" alt="icon"> 
+                CodingQuest RPG 
+                <img src="asset/bg/icon.png" class="title-icon" alt="icon">
+            </h1>
+            <p class="subtitle">เลือกภาษาที่ต้องการเรียนรู้</p>
+        </div>
+        
+        <div class="language-grid">
+            <div class="language-card" onclick="selectLanguage('python')">
+                <div class="lang-icon">🐍</div>
+                <h3>Python</h3>
+                <p>เริ่มต้นง่าย syntax กระชับ</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('javascript')">
+                <div class="lang-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>ภาษาของ Web Developer</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('java')">
+                <div class="lang-icon">☕</div>
+                <h3>Java</h3>
+                <p>OOP แบบเข้มข้น</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('cpp')">
+                <div class="lang-icon">⚙️</div>
+                <h3>C++</h3>
+                <p>Performance สูงสุด</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('html')">
+                <div class="lang-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>โครงสร้างหน้าเว็บ</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('css')">
+                <div class="lang-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>ตกแต่งและจัดเลย์เอาต์</p>
+            </div>
+            <div class="language-card" onclick="selectLanguage('c')">
+                <div class="lang-icon">🧩</div>
+                <h3>C</h3>
+                <p>ภาษาพื้นฐานเชิงระบบ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div id="gameScreen" class="screen" style="display: none;">
+        <!-- Top Stats Bar -->
+        <div class="top-stats">
+            <div class="stat-item">
+                <span class="stat-label">🧙‍♂️ Level</span>
+                <span class="stat-value" id="playerLevel">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">❤️ HP</span>
+                <div class="hp-bar-small">
+                    <div class="hp-fill-small" id="playerHpBarSmall"></div>
+                </div>
+                <span class="stat-value" id="playerHpText">100/100</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💰 Gold</span>
+                <span class="stat-value" id="playerGold">50</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🏆 Boss</span>
+                <span class="stat-value" id="bossCount">0</span>
+            </div>
+        </div>
+
+        <!-- Battle Area -->
+        <div class="battle-container">
+            <!-- Boss Side -->
+            <div class="boss-section">
+                <div class="boss-sprite" id="bossSprite"><img src="asset/monster/Icon1.png" alt="boss"></div>
+                <div class="boss-info">
+                    <div class="boss-name" id="bossName">Bug Dragon</div>
+                    <div class="boss-hp-container">
+                        <div class="hp-icon">❤️</div>
+                        <div class="boss-hp-bar">
+                            <div class="boss-hp-fill" id="bossHpBar">
+                                <span id="bossHpText">1000/1000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Side -->
+            <div class="player-section">
+                <div class="player-sprite" id="playerSprite">🧙‍♂️</div>
+            </div>
+        </div>
+
+        <!-- Code Input Area -->
+        <div class="input-container">
+            <div class="code-editor">
+                <div class="editor-header">
+                    <span class="lang-badge" id="currentLang">Python</span>
+                    <span class="editor-language-indicator" id="editorLanguage">🐍 Python</span>
+                </div>
+                <div class="editor-challenge">
+                    <span class="challenge-text" id="challengeText">// เขียนคำสั่งแสดงผล "Hello World"</span>
+                </div>
+                <div id="monacoEditor" class="monaco-editor-container"></div>
+                <textarea 
+                    class="code-input" 
+                    id="codeInput" 
+                    placeholder="เขียนโค้ดที่นี่..."
+                    spellcheck="false"
+                    style="display: none;"
+                ></textarea>
+                <div class="output-section">
+                    <div class="output-label">🖥️ Terminal:</div>
+                    <div class="output-display" id="outputText"></div>
+                    <div class="input-prompt" id="inputPrompt" style="display: none;">
+                        <input type="text" class="input-inline" id="inputInline" placeholder="พิมพ์ค่าแล้วกด Enter...">
+                    </div>
+                </div>
+                <div class="editor-footer">
+                    <button class="btn-submit" onclick="submitCode()">
+                        ⚔️ โจมตี (Ctrl+Enter)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons (open modal menus) -->
+            <div class="action-buttons">
+                <button class="action-btn" onclick="openMenuModal('inventoryMenuModal')">
+                    <div class="btn-icon">🎒</div>
+                    <div class="btn-label">Inventory</div>
+                </button>
+                <button class="action-btn" onclick="openMenuModal('skillsMenuModal')">
+                    <div class="btn-icon">🔥</div>
+                    <div class="btn-label">Skills</div>
+                </button>
+                <button class="action-btn btn-stats" onclick="openMenuModal('statsMenuModal')">
+                    <div class="btn-icon">📊</div>
+                    <div class="btn-label">Stats</div>
+                </button>
+            </div>
+            
+            <!-- Stats Panel -->
+            <div class="stats-panel" id="statsPanel" style="display: none;">
+                <div class="stats-header">
+                    <h3>📊 สถานะผู้เล่น</h3>
+                    <button class="close-stats" onclick="toggleStats()">✕</button>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-row">
+                        <span class="stat-name">❤️ HP:</span>
+                        <span class="stat-val" id="statHp">100/100</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">⚔️ ATK:</span>
+                        <span class="stat-val" id="statAtk">25</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">🎯 Critical:</span>
+                        <span class="stat-val" id="statCrit">20%</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">🛡️ Defense:</span>
+                        <span class="stat-val" id="statDefense">0%</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">⭐ Output Bonus:</span>
+                        <span class="stat-val" id="statOutput">0%</span>
+                    </div>
+                    <div class="stats-divider"></div>
+                    <div class="stats-row">
+                        <span class="stat-name">🎖️ Class:</span>
+                        <span class="stat-val" id="statClass">-</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">⭐ Skill Points:</span>
+                        <span class="stat-val" id="statSkillPoints">0</span>
+                    </div>
+                    <div class="stats-divider"></div>
+                    <div class="stats-section-title">🎒 Equipment Bonuses:</div>
+                    <div class="stats-row">
+                        <span class="stat-name">🗡️ Weapon:</span>
+                        <span class="stat-val" id="statWeapon">-</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">🛡️ Armor:</span>
+                        <span class="stat-val" id="statArmor">-</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-name">💍 Accessory:</span>
+                        <span class="stat-val" id="statAccessory">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Battle Log -->
+            <div class="battle-log">
+                <h3>📜 บันทึกการต่อสู้</h3>
+                <div id="logContent" class="log-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Menu Modal -->
+    <div id="inventoryMenuModal" class="modal">
+        <div class="modal-content" style="max-width:420px;">
+            <div class="modal-header">
+                <h2>🎒 Inventory</h2>
+                <button class="close-btn" onclick="closeMenuModal('inventoryMenuModal')">✕</button>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="action-btn btn-bag" onclick="closeMenuModal('inventoryMenuModal'); openBag()">
+                    <div class="btn-icon">💼</div>
+                    <div class="btn-label">Bag</div>
+                </button>
+                <button class="action-btn btn-equip" onclick="closeMenuModal('inventoryMenuModal'); openEquipment()">
+                    <div class="btn-icon">⚙️</div>
+                    <div class="btn-label">Equipment</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Menu Modal -->
+    <div id="skillsMenuModal" class="modal">
+        <div class="modal-content" style="max-width:520px;">
+            <div class="modal-header">
+                <h2>🔥 Skills</h2>
+                <button class="close-btn" onclick="closeMenuModal('skillsMenuModal')">✕</button>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="action-btn btn-tip" onclick="closeMenuModal('skillsMenuModal'); showTip()">
+                    <div class="btn-icon">💡</div>
+                    <div class="btn-label">Tip</div>
+                </button>
+                <button class="action-btn btn-skill" onclick="closeMenuModal('skillsMenuModal'); openSkillTree()">
+                    <div class="btn-icon">🌳</div>
+                    <div class="btn-label">Skill Tree</div>
+                </button>
+                <button class="action-btn" id="classSkillBtn" style="display:none;" onclick="closeMenuModal('skillsMenuModal'); insertClassSkillTemplate()">
+                    <div class="btn-icon" id="classSkillIcon">✨</div>
+                    <div class="btn-label" id="classSkillLabel">Class Skill</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Menu Modal -->
+    <div id="statsMenuModal" class="modal">
+        <div class="modal-content" style="max-width:420px;">
+            <div class="modal-header">
+                <h2>📊 Stats</h2>
+                <button class="close-btn" onclick="closeMenuModal('statsMenuModal')">✕</button>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button class="action-btn btn-stats" onclick="closeMenuModal('statsMenuModal'); toggleStats()">
+                    <div class="btn-icon">📊</div>
+                    <div class="btn-label">Open Stats Panel</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bag Modal -->
+    <div id="bagModal" class="modal">
+        <div class="modal-content bag-content">
+            <div class="modal-header">
+                <h2>💼 กระเป๋า</h2>
+                <button class="close-btn" onclick="closeBag()">✕</button>
+            </div>
+            <div class="bag-tabs">
+                <button class="tab-btn active" id="tabItems" onclick="switchBagTab('items')">📦 ไอเทม</button>
+                <button class="tab-btn" id="tabSell" onclick="switchBagTab('sell')">💰 ขายของ</button>
+            </div>
+            <div class="bag-grid" id="bagItems">
+                <!-- Items will be added dynamically -->
+            </div>
+            <div class="sell-grid" id="sellItems" style="display: none;">
+                <!-- Sell items will be added dynamically -->
+            </div>
+            <div class="bag-footer">
+                <span>💰 Gold: <span id="bagGold">50</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tip Modal -->
+    <div id="tipModal" class="modal">
+        <div class="modal-content tip-content">
+            <div class="modal-header">
+                <h2>💡 คำใบ้</h2>
+                <button class="close-btn" onclick="closeTip()">✕</button>
+            </div>
+            <div class="tip-body" id="tipBody">
+                <div class="tip-section">
+                    <h3>🎯 เป้าหมาย:</h3>
+                    <p id="tipGoal"></p>
+                </div>
+                <div class="tip-section">
+                    <h3>📝 ตัวอย่าง:</h3>
+                    <div class="code-example" id="tipExample"></div>
+                </div>
+                <div class="tip-section">
+                    <h3>💭 คำแนะนำ:</h3>
+                    <p id="tipHint"></p>
+                </div>
+                <div class="tip-footer">
+                    <button id="nextHintBtn" class="btn-continue" onclick="nextHint()" style="display: none;">
+                        💡 ดูคำใบ้ถัดไป
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Event Modal -->
+    <div id="shopModal" class="modal">
+        <div class="modal-content shop-content">
+            <div class="modal-header">
+                <h2>🏪 ร้านค้า</h2>
+                <button class="close-btn" onclick="closeShop()">✕</button>
+            </div>
+            <p class="shop-welcome">ยินดีต้อนรับนักผจญภัย! มีของดีๆ มาฝากครับ</p>
+            <div class="shop-grid" id="shopItems">
+                <!-- Shop items will be added dynamically -->
+            </div>
+            <div class="shop-footer">
+                <span>💰 เงินของคุณ: <span id="shopGold">50</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Random Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-content">
+            <div class="event-icon" id="eventIcon">✨</div>
+            <h2 id="eventTitle">Random Event!</h2>
+            <p id="eventDescription"></p>
+            <div id="eventChoices" class="event-choices" style="display: none;"></div>
+            <button class="btn-continue" onclick="closeEvent()">ดำเนินการต่อ</button>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victoryModal" class="modal">
+        <div class="modal-content victory-content">
+            <div class="victory-icon">🎉</div>
+            <h2>VICTORY!</h2>
+            <div class="rewards">
+                <p>💰 Gold: +<span id="goldReward">0</span></p>
+                <p>⭐ EXP: +<span id="expReward">0</span></p>
+                <p id="itemReward"></p>
+            </div>
+            <button class="btn-continue" onclick="nextStage()">ดำเนินการต่อ</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content gameover-content">
+            <div class="gameover-icon">💀</div>
+            <h2>GAME OVER</h2>
+            <div class="final-stats">
+                <p>🏆 Boss ที่ปราบ: <span id="finalBoss">0</span></p>
+                <p>🎖️ Level สูงสุด: <span id="finalLevel">1</span></p>
+                <p>💰 Gold ที่เก็บได้: <span id="finalGold">0</span></p>
+            </div>
+            <button class="btn-restart" onclick="location.reload()">🔄 เริ่มใหม่</button>
+        </div>
+    </div>
+
+    <!-- Class Selection Modal -->
+    <div id="classModal" class="modal">
+        <div class="modal-content class-content">
+            <div class="modal-header">
+                <h2>⚔️ เลือกอาชีพ</h2>
+                <button class="close-btn" onclick="closeClassModal()">✕</button>
+            </div>
+            <div class="language-grid" id="classGrid">
+                <div class="language-card" onclick="selectClass('warrior')">
+                    <div class="lang-icon">⚔️</div>
+                    <h3>นักรบ</h3>
+                    <p>พลังโจมตีสูง HP ปานกลาง</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 120</div>
+                        <div>⚔️ ATK: 35</div>
+                        <div>💥 Critical +10%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('mage')">
+                    <div class="lang-icon">🔮</div>
+                    <h3>นักเวทย์</h3>
+                    <p>พลังโจมตีสูงมาก HP ต่ำ</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 80</div>
+                        <div>⚔️ ATK: 40</div>
+                        <div>✨ Damage +20%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('tank')">
+                    <div class="lang-icon">🛡️</div>
+                    <h3>แทงค์</h3>
+                    <p>HP สูงมาก พลังโจมตีต่ำ</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 150</div>
+                        <div>⚔️ ATK: 20</div>
+                        <div>🛡️ Defense +15%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('rogue')">
+                    <div class="lang-icon">🗡️</div>
+                    <h3>นักล่า</h3>
+                    <p>สมดุล Critical สูง</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 100</div>
+                        <div>⚔️ ATK: 30</div>
+                        <div>💥 Critical +15%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Tree Modal -->
+    <div id="skillTreeModal" class="modal">
+        <div class="modal-content skill-content">
+            <div class="modal-header">
+                <h2>🌳 Skill Tree</h2>
+                <button class="close-btn" onclick="closeSkillTree()">✕</button>
+            </div>
+            <div class="skill-header">
+                <div class="skill-points">
+                    <span>⭐ Skill Points: <span id="skillPoints">0</span></span>
+                </div>
+            </div>
+            <div class="skill-tree-container" id="skillTreeContainer">
+                <!-- Skill Tree will be generated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Modal -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content equipment-content">
+            <div class="modal-header">
+                <h2>⚙️ อุปกรณ์</h2>
+                <button class="close-btn" onclick="closeEquipment()">✕</button>
+            </div>
+            <div class="equipment-section">
+                <h3>🎒 สวมใส่อยู่</h3>
+                <div class="equipped-items" id="equippedItems">
+                    <div class="equip-slot">
+                        <div class="slot-label">🗡️ อาวุธ</div>
+                        <div class="slot-item" id="equippedWeapon">-</div>
+                    </div>
+                    <div class="equip-slot">
+                        <div class="slot-label">🛡️ เกราะ</div>
+                        <div class="slot-item" id="equippedArmor">-</div>
+                    </div>
+                    <div class="equip-slot">
+                        <div class="slot-label">💍 เครื่องประดับ</div>
+                        <div class="slot-item" id="equippedAccessory">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-section">
+                <h3>📦 กระเป๋าอุปกรณ์</h3>
+                <div class="equipment-inventory" id="equipmentInventory">
+                    <!-- Equipment items will be added dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monaco Editor (Local) -->
+    <script>var require = { paths: { 'vs': 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs' } };</script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    
+    <script src="game.js"></script>
+</body>
+</html>

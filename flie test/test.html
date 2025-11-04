@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuest RPG - Test Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Angsana New', monospace;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .test-btn {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #00d4ff, #0984e3);
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+            background: linear-gradient(135deg, #0984e3, #00d4ff);
+        }
+
+        .test-btn.danger {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-color: rgba(255, 107, 157, 0.5);
+        }
+
+        .test-btn.danger:hover {
+            background: linear-gradient(135deg, #c44569, #ff6b9d);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .test-btn.success {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+
+        .test-btn.success:hover {
+            background: linear-gradient(135deg, #00d4aa, #00ff88);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .test-btn.warning {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            border-color: rgba(255, 193, 7, 0.5);
+        }
+
+        .test-btn.warning:hover {
+            background: linear-gradient(135deg, #ff9800, #ffc107);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        .stats-display {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .stat-label {
+            color: #00d4ff;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .input-group {
+            margin: 10px 0;
+        }
+
+        .input-group label {
+            display: block;
+            color: #00d4ff;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="public/index.html" class="back-link">← กลับสู่เกม</a>
+        
+        <h1>🧪 CodeQuest RPG - Test Panel</h1>
+
+        <!-- Stats Display -->
+        <div class="section">
+            <h2>📊 สถานะปัจจุบัน</h2>
+            <div class="stats-display">
+                <div class="stat-item">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="displayLevel">1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">HP</div>
+                    <div class="stat-value" id="displayHP">100/100</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">ATK</div>
+                    <div class="stat-value" id="displayATK">25</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Gold</div>
+                    <div class="stat-value" id="displayGold">50</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Boss Defeated</div>
+                    <div class="stat-value" id="displayBoss">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Skill Points</div>
+                    <div class="stat-value" id="displaySP">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Controls -->
+        <div class="section">
+            <h2>🎭 เปิด Modal / หน้าต่าง</h2>
+            <div class="button-grid">
+                <button class="test-btn" onclick="testOpenShop()">🏪 เปิดร้านค้า</button>
+                <button class="test-btn" onclick="testOpenBag()">💼 เปิดกระเป๋า</button>
+                <button class="test-btn" onclick="testOpenSkillTree()">🌳 เปิด Skill Tree</button>
+                <button class="test-btn" onclick="testOpenEquipment()">⚙️ เปิดอุปกรณ์</button>
+                <button class="test-btn" onclick="testOpenClassModal()">⚔️ เลือกอาชีพ</button>
+                <button class="test-btn" onclick="testShowTip()">💡 แสดงคำใบ้</button>
+            </div>
+        </div>
+
+        <!-- Event Controls -->
+        <div class="section">
+            <h2>✨ ทดสอบ Events</h2>
+            <div class="button-grid">
+                <button class="test-btn success" onclick="testRandomEvent()">🎲 Random Event</button>
+                <button class="test-btn" onclick="testSpecificEvent(4)">🧝 พ่อค้าลึกลับ</button>
+                <button class="test-btn" onclick="testSpecificEvent(5)">🎰 เครื่องพนัน</button>
+                <button class="test-btn" onclick="testSpecificEvent(6)">🧪 หมอยาลึกลับ</button>
+                <button class="test-btn success" onclick="testVictory()">🎉 Victory Modal</button>
+                <button class="test-btn danger" onclick="testGameOver()">💀 Game Over</button>
+            </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="section">
+            <h2>👤 จัดการผู้เล่น</h2>
+            <div class="button-grid">
+                <button class="test-btn warning" onclick="addGold(100)">💰 +100 Gold</button>
+                <button class="test-btn warning" onclick="addGold(1000)">💰 +1000 Gold</button>
+                <button class="test-btn success" onclick="addExp(100)">⭐ +100 EXP</button>
+                <button class="test-btn success" onclick="levelUp()">🎊 Level Up</button>
+                <button class="test-btn danger" onclick="takeDamage(50)">💢 -50 HP</button>
+                <button class="test-btn success" onclick="healPlayer()">❤️ ฟื้น HP เต็ม</button>
+                <button class="test-btn warning" onclick="addSkillPoint()">📖 +1 Skill Point</button>
+                <button class="test-btn" onclick="addAllItems()">🎁 เพิ่มไอเทมทั้งหมด</button>
+            </div>
+        </div>
+
+        <!-- Boss Controls -->
+        <div class="section">
+            <h2>👾 จัดการ Boss</h2>
+            <div class="input-group">
+                <label>ชื่อ Boss:</label>
+                <input type="text" id="bossName" value="Test Boss" placeholder="ชื่อ Boss">
+            </div>
+            <div class="input-group">
+                <label>HP Boss:</label>
+                <input type="number" id="bossHP" value="500" placeholder="HP">
+            </div>
+            <div class="button-grid">
+                <button class="test-btn" onclick="createCustomBoss()">🎯 สร้าง Boss ใหม่</button>
+                <button class="test-btn danger" onclick="killBoss()">💥 ฆ่า Boss ทันที</button>
+                <button class="test-btn" onclick="loadNextBoss()">➡️ Boss ถัดไป</button>
+            </div>
+        </div>
+
+        <!-- Item Controls -->
+        <div class="section">
+            <h2>🎒 จัดการไอเทม</h2>
+            <div class="button-grid">
+                <button class="test-btn" onclick="addItem('health_potion', 5)">🧪 +5 ยาฟื้นเลือด</button>
+                <button class="test-btn" onclick="addItem('exp_boost', 3)">📚 +3 หนังสือ EXP</button>
+                <button class="test-btn" onclick="addItem('gold_boost', 3)">💰 +3 ถุงทอง</button>
+                <button class="test-btn" onclick="addItem('full_heal', 2)">✨ +2 ยาเทพ</button>
+                <button class="test-btn" onclick="addItem('shield', 3)">🛡️ +3 โล่</button>
+                <button class="test-btn" onclick="addItem('damage_boost', 3)">⚡ +3 น้ำยาพลัง</button>
+                <button class="test-btn" onclick="addItem('skill_point', 2)">📖 +2 คัมภีร์ทักษะ</button>
+                <button class="test-btn danger" onclick="clearInventory()">🗑️ ล้างกระเป๋า</button>
+            </div>
+        </div>
+
+        <!-- Equipment Controls -->
+        <div class="section">
+            <h2>⚔️ จัดการอุปกรณ์</h2>
+            <div class="button-grid">
+                <button class="test-btn" onclick="addRandomEquipment('weapon')">🗡️ สุ่มอาวุธ</button>
+                <button class="test-btn" onclick="addRandomEquipment('armor')">🛡️ สุ่มเกราะ</button>
+                <button class="test-btn" onclick="addRandomEquipment('accessory')">💍 สุ่มเครื่องประดับ</button>
+                <button class="test-btn success" onclick="addLegendarySet()">👑 ชุดอุปกรณ์ Legendary</button>
+                <button class="test-btn danger" onclick="clearEquipment()">🗑️ ล้างอุปกรณ์</button>
+            </div>
+            <div class="stats-display" style="margin-top: 15px;">
+                <div class="stat-item">
+                    <div class="stat-label">Icon Preview</div>
+                    <div class="stat-value" id="equipIconPreview">-</div>
+                </div>
+            </div>
+            <div class="stats-display" style="margin-top: 15px;">
+                <div class="stat-item" style="grid-column: 1 / -1; text-align: left;">
+                    <div class="stat-label">Battle Log</div>
+                    <div id="logContent" style="min-height: 80px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+            <h2>⚡ Quick Actions</h2>
+            <div class="button-grid">
+                <button class="test-btn success" onclick="maxStats()">🚀 Max Stats</button>
+                <button class="test-btn warning" onclick="resetGame()">🔄 Reset Game</button>
+                <button class="test-btn" onclick="updateDisplay()">🔃 Refresh Display</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Modals from index.html -->
+    <!-- Bag Modal -->
+    <div id="bagModal" class="modal">
+        <div class="modal-content bag-content">
+            <div class="modal-header">
+                <h2>💼 กระเป๋า</h2>
+                <button class="close-btn" onclick="closeBag()">✕</button>
+            </div>
+            <div class="bag-tabs">
+                <button class="tab-btn active" id="tabItems" onclick="switchBagTab('items')">📦 ไอเทม</button>
+                <button class="tab-btn" id="tabSell" onclick="switchBagTab('sell')">💰 ขายของ</button>
+            </div>
+            <div class="bag-grid" id="bagItems"></div>
+            <div class="sell-grid" id="sellItems" style="display: none;"></div>
+            <div class="bag-footer">
+                <span>💰 Gold: <span id="bagGold">50</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tip Modal -->
+    <div id="tipModal" class="modal">
+        <div class="modal-content tip-content">
+            <div class="modal-header">
+                <h2>💡 คำใบ้</h2>
+                <button class="close-btn" onclick="closeTip()">✕</button>
+            </div>
+            <div class="tip-body" id="tipBody">
+                <div class="tip-section">
+                    <h3>🎯 เป้าหมาย:</h3>
+                    <p id="tipGoal"></p>
+                </div>
+                <div class="tip-section">
+                    <h3>📝 ตัวอย่าง:</h3>
+                    <div class="code-example" id="tipExample"></div>
+                </div>
+                <div class="tip-section">
+                    <h3>💭 คำแนะนำ:</h3>
+                    <p id="tipHint"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shopModal" class="modal">
+        <div class="modal-content shop-content">
+            <div class="modal-header">
+                <h2>🏪 ร้านค้า</h2>
+                <button class="close-btn" onclick="closeShop()">✕</button>
+            </div>
+            <p class="shop-welcome">ยินดีต้อนรับนักผจญภัย! มีของดีๆ มาฝากครับ</p>
+            <div class="shop-grid" id="shopItems"></div>
+            <div class="shop-footer">
+                <span>💰 เงินของคุณ: <span id="shopGold">50</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-content">
+            <div class="event-icon" id="eventIcon">✨</div>
+            <h2 id="eventTitle">Random Event!</h2>
+            <p id="eventDescription"></p>
+            <div id="eventChoices" class="event-choices" style="display: none;"></div>
+            <button class="btn-continue" onclick="closeEvent()">ดำเนินการต่อ</button>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victoryModal" class="modal">
+        <div class="modal-content victory-content">
+            <div class="victory-icon">🎉</div>
+            <h2>VICTORY!</h2>
+            <div class="rewards">
+                <p>💰 Gold: +<span id="goldReward">0</span></p>
+                <p>⭐ EXP: +<span id="expReward">0</span></p>
+                <p id="itemReward"></p>
+            </div>
+            <button class="btn-continue" onclick="nextStage()">ดำเนินการต่อ</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content gameover-content">
+            <div class="gameover-icon">💀</div>
+            <h2>GAME OVER</h2>
+            <div class="final-stats">
+                <p>🏆 Boss ที่ปราบ: <span id="finalBoss">0</span></p>
+                <p>🎖️ Level สูงสุด: <span id="finalLevel">1</span></p>
+                <p>💰 Gold ที่เก็บได้: <span id="finalGold">0</span></p>
+            </div>
+            <button class="btn-restart" onclick="location.reload()">🔄 เริ่มใหม่</button>
+        </div>
+    </div>
+
+    <!-- Class Selection Modal -->
+    <div id="classModal" class="modal">
+        <div class="modal-content class-content">
+            <div class="modal-header">
+                <h2>⚔️ เลือกอาชีพ</h2>
+                <button class="close-btn" onclick="closeClassModal()">✕</button>
+            </div>
+            <div class="language-grid" id="classGrid">
+                <div class="language-card" onclick="selectClass('warrior')">
+                    <div class="lang-icon">⚔️</div>
+                    <h3>นักรบ</h3>
+                    <p>พลังโจมตีสูง HP ปานกลาง</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 120</div>
+                        <div>⚔️ ATK: 35</div>
+                        <div>💥 Critical +10%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('mage')">
+                    <div class="lang-icon">🔮</div>
+                    <h3>นักเวทย์</h3>
+                    <p>พลังโจมตีสูงมาก HP ต่ำ</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 80</div>
+                        <div>⚔️ ATK: 40</div>
+                        <div>✨ Damage +20%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('tank')">
+                    <div class="lang-icon">🛡️</div>
+                    <h3>แทงค์</h3>
+                    <p>HP สูงมาก พลังโจมตีต่ำ</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 150</div>
+                        <div>⚔️ ATK: 20</div>
+                        <div>🛡️ Defense +15%</div>
+                    </div>
+                </div>
+                <div class="language-card" onclick="selectClass('rogue')">
+                    <div class="lang-icon">🗡️</div>
+                    <h3>นักล่า</h3>
+                    <p>สมดุล Critical สูง</p>
+                    <div class="class-stats">
+                        <div>❤️ HP: 100</div>
+                        <div>⚔️ ATK: 30</div>
+                        <div>💥 Critical +15%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Tree Modal -->
+    <div id="skillTreeModal" class="modal">
+        <div class="modal-content skill-content">
+            <div class="modal-header">
+                <h2>🌳 Skill Tree</h2>
+                <button class="close-btn" onclick="closeSkillTree()">✕</button>
+            </div>
+            <div class="skill-header">
+                <div class="skill-points">
+                    <span>⭐ Skill Points: <span id="skillPoints">0</span></span>
+                </div>
+            </div>
+            <div class="skill-tree-container" id="skillTreeContainer"></div>
+        </div>
+    </div>
+
+    <!-- Equipment Modal -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content equipment-content">
+            <div class="modal-header">
+                <h2>⚙️ อุปกรณ์</h2>
+                <button class="close-btn" onclick="closeEquipment()">✕</button>
+            </div>
+            <div class="equipment-section">
+                <h3>🎒 สวมใส่อยู่</h3>
+                <div class="equipped-items" id="equippedItems">
+                    <div class="equip-slot">
+                        <div class="slot-label">🗡️ อาวุธ</div>
+                        <div class="slot-item" id="equippedWeapon">-</div>
+                    </div>
+                    <div class="equip-slot">
+                        <div class="slot-label">🛡️ เกราะ</div>
+                        <div class="slot-item" id="equippedArmor">-</div>
+                    </div>
+                    <div class="equip-slot">
+                        <div class="slot-label">💍 เครื่องประดับ</div>
+                        <div class="slot-item" id="equippedAccessory">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="equipment-section">
+                <h3>📦 กระเป๋าอุปกรณ์</h3>
+                <div class="equipment-inventory" id="equipmentInventory"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="public/game.js"></script>
+    <script>
+        // Ensure icon rendering works from project root: prefix 'public/' for asset paths
+        (function(){
+            const original = window.getIconHtml;
+            window.getIconHtml = function(icon){
+                const isImage = typeof icon === 'string' && (icon.endsWith('.png') || icon.endsWith('.jpg') || icon.endsWith('.webp'));
+                if (isImage) {
+                    const src = icon.startsWith('asset/') ? ('public/' + icon) : icon;
+                    return `<img src="${src}" alt="icon" style="width:36px;height:36px;vertical-align:middle;object-fit:contain;">`;
+                }
+                // Fallback to original behavior if provided
+                return original ? original(icon) : icon;
+            };
+        })();
+        // Test Functions
+        function testOpenShop() {
+            openShop();
+            updateDisplay();
+        }
+
+        function testOpenBag() {
+            openBag();
+            updateDisplay();
+        }
+
+        function testOpenSkillTree() {
+            openSkillTree();
+            updateDisplay();
+        }
+
+        function testOpenEquipment() {
+            openEquipment();
+            updateDisplay();
+        }
+
+        function testOpenClassModal() {
+            openClassModal();
+            updateDisplay();
+        }
+
+        function testShowTip() {
+            if (!gameState.currentChallenge) {
+                loadChallenge();
+            }
+            showTip();
+            updateDisplay();
+        }
+
+        function testRandomEvent() {
+            triggerRandomEvent();
+            updateDisplay();
+        }
+
+        function testSpecificEvent(index) {
+            const event = randomEvents[index];
+            if (!event) return;
+            
+            currentEvent = event;
+            document.getElementById('eventIcon').textContent = event.icon;
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventDescription').textContent = event.description;
+            
+            if (event.type === 'choice' && event.choices) {
+                const continueBtn = document.querySelector('#eventModal .btn-continue');
+                if (continueBtn) continueBtn.style.display = 'none';
+                
+                const choicesContainer = document.getElementById('eventChoices');
+                if (choicesContainer) {
+                    choicesContainer.innerHTML = '';
+                    choicesContainer.style.display = 'flex';
+                    
+                    event.choices.forEach((choice, idx) => {
+                        const btn = document.createElement('button');
+                        btn.className = 'btn-choice';
+                        btn.textContent = choice.text;
+                        btn.onclick = () => handleEventChoice(idx);
+                        choicesContainer.appendChild(btn);
+                    });
+                }
+            }
+            
+            document.getElementById('eventModal').style.display = 'flex';
+            updateDisplay();
+        }
+
+        function testVictory() {
+            document.getElementById('goldReward').textContent = '100';
+            document.getElementById('expReward').textContent = '150';
+            document.getElementById('itemReward').textContent = '🎁 ได้รับ ยาฟื้นเลือด 🧪';
+            document.getElementById('victoryModal').style.display = 'flex';
+            updateDisplay();
+        }
+
+        function testGameOver() {
+            gameOver();
+            updateDisplay();
+        }
+
+        function addGold(amount) {
+            gameState.player.gold += amount;
+            addLog(`💰 ได้รับ ${amount} Gold!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function addExp(amount) {
+            gameState.player.exp += amount;
+            checkLevelUp();
+            addLog(`⭐ ได้รับ ${amount} EXP!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function levelUp() {
+            gameState.player.level++;
+            gameState.player.maxHp += 20;
+            gameState.player.hp = gameState.player.maxHp;
+            gameState.player.atk += 5;
+            gameState.skillPoints++;
+            addLog(`🎊 Level Up! ขึ้นเป็น Level ${gameState.player.level}!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function takeDamage(amount) {
+            gameState.player.hp = Math.max(0, gameState.player.hp - amount);
+            addLog(`💢 ได้รับความเสียหาย ${amount}!`, 'log-attack');
+            updateUI();
+            updateDisplay();
+        }
+
+        function healPlayer() {
+            gameState.player.hp = gameState.player.maxHp;
+            addLog(`❤️ HP ฟื้นเต็ม!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function addSkillPoint() {
+            gameState.skillPoints++;
+            addLog(`📖 ได้รับ Skill Point +1!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function addAllItems() {
+            Object.keys(gameState.inventory).forEach(itemId => {
+                gameState.inventory[itemId] += 3;
+            });
+            addLog(`🎁 ได้รับไอเทมทั้งหมด!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function createCustomBoss() {
+            const name = document.getElementById('bossName').value || 'Test Boss';
+            const hp = parseInt(document.getElementById('bossHP').value) || 500;
+            
+            gameState.boss = {
+                name: name,
+                level: gameState.bossesDefeated + 1,
+                maxHp: hp,
+                hp: hp,
+                atk: 30
+            };
+            
+            document.getElementById('bossName').textContent = `${name} (Lv.${gameState.boss.level})`;
+            addLog(`🎯 ${name} ปรากฏตัว!`, 'log-info');
+            updateUI();
+            updateDisplay();
+        }
+
+        function killBoss() {
+            gameState.boss.hp = 0;
+            bossDefeated();
+            updateDisplay();
+        }
+
+        function addItem(itemId, count) {
+            if (gameState.inventory.hasOwnProperty(itemId)) {
+                gameState.inventory[itemId] += count;
+                addLog(`🎁 ได้รับไอเทม x${count}!`, 'log-defend');
+            }
+            updateUI();
+            updateDisplay();
+        }
+
+        function clearInventory() {
+            Object.keys(gameState.inventory).forEach(itemId => {
+                gameState.inventory[itemId] = 0;
+            });
+            addLog(`🗑️ ล้างกระเป๋าแล้ว!`, 'log-info');
+            updateUI();
+            updateDisplay();
+        }
+
+        function addRandomEquipment(type) {
+            const pool = equipmentDatabase[type] || [];
+            if (pool.length === 0) {
+                addLog('⚠️ ไม่มีอุปกรณ์ประเภทนี้', 'log-info');
+                return;
+            }
+            const equipment = { ...pool[Math.floor(Math.random() * pool.length)], type };
+            gameState.equipmentInventory.push(equipment);
+            addLog(`✨ ได้รับ ${equipment.name}!`, 'log-defend');
+            const prev = document.getElementById('equipIconPreview');
+            if (prev && typeof getIconHtml === 'function') {
+                prev.innerHTML = `${getIconHtml(equipment.icon)}\xA0${equipment.name}`;
+            }
+            updateUI();
+            updateDisplay();
+        }
+
+        function addLegendarySet() {
+            // Add legendary weapon
+            const legendaryWeapon = {...equipmentDatabase.weapon.find(eq => eq.rarity === 'legendary'), type: 'weapon'};
+            if (legendaryWeapon) gameState.equipmentInventory.push(legendaryWeapon);
+            
+            // Add legendary armor
+            const legendaryArmor = {...equipmentDatabase.armor.find(eq => eq.rarity === 'legendary'), type: 'armor'};
+            if (legendaryArmor) gameState.equipmentInventory.push(legendaryArmor);
+            
+            // Add legendary accessory
+            const legendaryAccessory = {...equipmentDatabase.accessory.find(eq => eq.rarity === 'legendary'), type: 'accessory'};
+            if (legendaryAccessory) gameState.equipmentInventory.push(legendaryAccessory);
+            
+            addLog(`👑 ได้รับชุดอุปกรณ์ Legendary!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function clearEquipment() {
+            gameState.equipmentInventory = [];
+            gameState.equipment.weapon = null;
+            gameState.equipment.armor = null;
+            gameState.equipment.accessory = null;
+            addLog(`🗑️ ล้างอุปกรณ์แล้ว!`, 'log-info');
+            updateUI();
+            updateDisplay();
+        }
+
+        function maxStats() {
+            gameState.player.level = 99;
+            gameState.player.maxHp = 2000;
+            gameState.player.hp = 2000;
+            gameState.player.atk = 500;
+            gameState.player.gold = 99999;
+            gameState.skillPoints = 50;
+            addLog(`🚀 Max Stats!`, 'log-defend');
+            updateUI();
+            updateDisplay();
+        }
+
+        function resetGame() {
+            if (confirm('ต้องการ Reset เกมหรือไม่?')) {
+                location.reload();
+            }
+        }
+
+        function updateDisplay() {
+            document.getElementById('displayLevel').textContent = gameState.player.level;
+            document.getElementById('displayHP').textContent = `${gameState.player.hp}/${gameState.player.maxHp}`;
+            document.getElementById('displayATK').textContent = gameState.player.atk;
+            document.getElementById('displayGold').textContent = gameState.player.gold;
+            document.getElementById('displayBoss').textContent = gameState.bossesDefeated;
+            document.getElementById('displaySP').textContent = gameState.skillPoints;
+        }
+
+        // Auto update display every 2 seconds
+        setInterval(updateDisplay, 2000);
+
+        // Initial update
+        window.addEventListener('load', () => {
+            setTimeout(updateDisplay, 500);
+        });
+    </script>
+</body>
+</html>

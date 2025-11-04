@@ -1,0 +1,59 @@
+[
+  {
+    "id": "health_potion",
+    "name": "ยาฟื้นเลือด",
+    "icon": "🧪",
+    "price": 30,
+    "effect": "ฟื้น HP 50",
+    "sellPrice": 15
+  },
+  {
+    "id": "damage_boost",
+    "name": "น้ำยาเพิ่มพลัง",
+    "icon": "⚡",
+    "price": 50,
+    "effect": "เพิ่ม ATK 10",
+    "sellPrice": 25
+  },
+  {
+    "id": "shield",
+    "name": "โล่พลังงาน",
+    "icon": "🛡️",
+    "price": 40,
+    "effect": "ป้องกัน 30 DMG",
+    "sellPrice": 20
+  },
+  {
+    "id": "exp_boost",
+    "name": "หนังสือประสบการณ์",
+    "icon": "📚",
+    "price": 60,
+    "effect": "ได้รับ EXP +100",
+    "sellPrice": 30
+  },
+  {
+    "id": "gold_boost",
+    "name": "ถุงทอง",
+    "icon": "💰",
+    "price": 80,
+    "effect": "ได้รับ Gold +150",
+    "sellPrice": 40
+  },
+  {
+    "id": "full_heal",
+    "name": "ยาเทพ",
+    "icon": "✨",
+    "price": 100,
+    "effect": "ฟื้น HP เต็ม",
+    "sellPrice": 50
+  },
+  {
+    "id": "skill_point",
+    "name": "คัมภีร์ทักษะ",
+    "icon": "📖",
+    "price": 200,
+    "effect": "ได้รับ Skill Point +1",
+    "sellPrice": 100
+  }
+]
+
